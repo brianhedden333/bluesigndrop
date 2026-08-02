@@ -37,10 +37,6 @@
   .lp-hero__content {
     grid-template-columns: 1fr;
   }
-
-  .lp-hero__visual {
-    justify-content: center;
-  }
 }
 
 .lp-hero__text {
@@ -87,20 +83,17 @@
   flex-shrink: 0;
 }
 
-.lp-hero__tagline {
-  margin-top: 1.3rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.5rem;
-  color: var(--gold-400);
-}
-
 .lp-hero__visual {
   position: relative;
   display: flex;
   justify-content: flex-end;
   margin-top: 3.5rem;
+}
+
+@media (max-width: 900px) {
+  .lp-hero__visual {
+    justify-content: center;
+  }
 }
 
 .lp-hero__sign-photo {

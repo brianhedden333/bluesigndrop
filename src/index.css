@@ -115,6 +115,7 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 0.6em;
   font-family: var(--font-body);
   font-weight: 700;

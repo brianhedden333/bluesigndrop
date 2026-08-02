@@ -13,7 +13,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Create your account',
-    body: 'Enter your race info, upload campaign graphic, we build your custom order page.',
+    body: 'Enter your campaign info, upload your sign graphic, we build your custom order page.',
   },
   {
     n: '02',
@@ -78,7 +78,7 @@ export default function LandingPage() {
           <div className="container lp-hero__content">
             <div className="lp-hero__text">
               <span className="eyebrow lp-hero__eyebrow">
-                <Star /> Dropshipping for Democratic campaigns
+                <Star /> Yard Sign Dropshipping for Democratic campaigns
               </span>
               <h1 className="lp-hero__title">
                 <span className="lp-hero__title-line">Yard Sign Distribution,</span>
@@ -90,7 +90,6 @@ export default function LandingPage() {
                 <li><Star className="lp-hero__zeros-icon" /> No volunteers needed</li>
                 <li><Star className="lp-hero__zeros-icon" /> No hassle</li>
               </ul>
-              <p className="lp-hero__tagline">Signs shipped straight to your supporters&rsquo; homes.</p>
               <div className="lp-hero__actions">
                 <Link to="/washington-for-president" className="btn btn-primary">View a Live Sample Page</Link>
                 <Link to="/contact" className="btn btn-ghost lp-hero__ghost">Start Your Campaign</Link>

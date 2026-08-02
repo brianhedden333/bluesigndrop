@@ -218,12 +218,6 @@
   margin-inline: auto;
 }
 
-.cp-success__note {
-  font-size: 0.8rem;
-  color: #8a93a1;
-  margin-top: 0.9rem;
-}
-
 .cp-success__reset {
   margin-top: 1.6rem;
   border-color: var(--navy-700);

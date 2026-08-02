@@ -32,6 +32,7 @@ export default function ContactPage() {
     name: '',
     email: '',
     phone: '',
+    _gotcha: '',
   })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -60,12 +61,12 @@ export default function ContactPage() {
     setSubmitting(true)
     setSubmitError(false)
     try {
-      const response = await fetch('https://formspree.io/f/mqabykrl', {
+      const response = await fetch('https://formspree.io/f/meeyyeyr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          _subject: 'BlueSignDrop contact request (test)',
-          source: 'bluesigndrop.com contact page',
+          _subject: 'BlueSignDrop contact request',
+          _gotcha: form._gotcha,
           fundingModel: selectedPlan.name,
           candidate: form.candidate,
           district: form.district,
@@ -109,16 +110,25 @@ export default function ContactPage() {
               <span className="cp-success__star"><Star /></span>
               <h2>Thanks, {form.name.split(' ')[0] || 'friend'}!</h2>
               <p>
-                We&rsquo;ve got your request for {form.candidate || 'your campaign'} &mdash; {selectedPlan.name}.
+                We&rsquo;ve got your request for {form.candidate || 'your campaign'}.
                 Someone from BlueSignDrop will reach out within one business day.
               </p>
-              <p className="cp-success__note">BlueSignDrop is a demo site under construction &mdash; this request was sent for internal testing only.</p>
               <button type="button" className="btn btn-ghost cp-success__reset" onClick={() => setSubmitted(false)}>
                 Submit another request
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form._gotcha}
+                onChange={(e) => updateField('_gotcha', e.target.value)}
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+              />
               <fieldset className="cp-field">
                 <legend>How will signs be paid for?</legend>
                 <div className="cp-size-options">
