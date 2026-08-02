@@ -1,0 +1,350 @@
+.ca {
+  background: var(--cream-100);
+  min-height: 100vh;
+}
+
+.ca-main {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  gap: 2.5rem;
+  max-width: 780px;
+}
+
+.ca-intro__eyebrow {
+  color: var(--brick-500);
+  margin-bottom: 0.9rem;
+}
+
+.ca-intro__title {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  color: var(--navy-900);
+}
+
+.ca-intro__sub {
+  margin-top: 0.9rem;
+  color: #3a3f45;
+  font-size: 1.05rem;
+  max-width: 520px;
+}
+
+.ca-panel {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.ca-field {
+  border: none;
+  margin-bottom: 1.8rem;
+}
+
+.ca-field legend, .ca-fieldset legend {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--navy-700);
+  margin-bottom: 0.8rem;
+  padding: 0;
+}
+
+/* ---------- Account type ---------- */
+.ca-plan-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.ca-plan-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border: 1.5px solid var(--cream-300);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ca-plan-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.ca-plan-option.is-active {
+  border-color: var(--navy-700);
+  background: var(--cream-200);
+}
+
+.ca-plan-option__name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--navy-900);
+}
+
+.ca-plan-option__headline {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--brick-500);
+  margin-top: 0.15rem;
+}
+
+.ca-plan-option__blurb {
+  font-size: 0.76rem;
+  color: #6b7480;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 700px) {
+  .ca-plan-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Fieldsets / inputs (shared) ---------- */
+.ca-fieldset {
+  border: none;
+  border-top: 1px solid var(--cream-300);
+  padding-top: 1.4rem;
+  margin-bottom: 1.4rem;
+}
+
+.ca-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.ca-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ca-input--full {
+  grid-column: 1 / -1;
+}
+
+.ca-input label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.ca-req {
+  color: var(--brick-500);
+  margin-left: 0.2rem;
+}
+
+.ca-input input,
+.ca-input select {
+  border: 1.5px solid var(--cream-300);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--cream-100);
+}
+
+.ca-input input:focus,
+.ca-input select:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(44, 69, 118, 0.15);
+}
+
+.ca-input.has-error input,
+.ca-input.has-error select {
+  border-color: var(--brick-500);
+}
+
+.ca-error {
+  font-size: 0.74rem;
+  color: var(--brick-500);
+}
+
+@media (max-width: 560px) {
+  .ca-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Promo code ---------- */
+.ca-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--navy-800);
+  cursor: pointer;
+  margin-bottom: 0.9rem;
+}
+
+.ca-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--navy-700);
+}
+
+.ca-hint {
+  font-size: 0.82rem;
+  color: #6b7480;
+}
+
+/* ---------- Dropzone ---------- */
+.ca-dropzone {
+  position: relative;
+  border: 2px dashed var(--cream-300);
+  border-radius: 12px;
+  background: var(--cream-100);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ca-dropzone.is-active {
+  border-color: var(--navy-700);
+  background: var(--cream-200);
+}
+
+.ca-dropzone.has-error {
+  border-color: var(--brick-500);
+}
+
+.ca-dropzone__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ca-dropzone__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  padding: 2.2rem 1.5rem;
+  pointer-events: none;
+}
+
+.ca-dropzone__icon {
+  color: var(--gold-500);
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.ca-dropzone__label span {
+  font-size: 0.92rem;
+  color: var(--navy-800);
+}
+
+.ca-dropzone__label small {
+  font-size: 0.76rem;
+  color: #8a93a1;
+}
+
+.ca-files {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.ca-files__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1.5px solid var(--cream-300);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+
+.ca-files__thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.ca-files__meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.ca-files__name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ca-files__size {
+  font-size: 0.72rem;
+  color: #8a93a1;
+}
+
+.ca-files__remove {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #8a93a1;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0.2rem 0.4rem;
+}
+
+.ca-files__remove:hover {
+  color: var(--brick-500);
+}
+
+/* ---------- Deposit ---------- */
+.ca-deposit-note {
+  font-size: 0.86rem;
+  color: #6b7480;
+  margin-bottom: 1.1rem;
+  max-width: 520px;
+}
+
+.ca-fineprint {
+  font-size: 0.74rem;
+  color: #8a93a1;
+  line-height: 1.5;
+  margin-bottom: 1.3rem;
+}
+
+.ca-submit {
+  width: 100%;
+  font-size: 1.02rem;
+  padding: 1em;
+}
+
+/* ---------- Test notice ---------- */
+.ca-testnotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  background: var(--cream-200);
+  border: 1.5px solid var(--cream-300);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  color: var(--navy-900);
+  line-height: 1.5;
+}
+
+.ca-testnotice__icon {
+  color: var(--gold-500);
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+}
