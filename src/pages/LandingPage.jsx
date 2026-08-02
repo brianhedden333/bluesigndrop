@@ -3,7 +3,7 @@ import Star from '../components/Star.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import { PLANS } from '../constants.js'
-import yardSignPhoto from '../assets/yard-sign-18x24.png'
+import yardSignPhoto from '../assets/democratic-campaign-yard-sign-18x24.png'
 import samplePageScreenshot from '../assets/sample-page-screenshot.jpg'
 import './LandingPage.css'
 

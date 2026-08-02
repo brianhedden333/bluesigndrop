@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Star from './Star.jsx'
+import logo from '../assets/logo-white.png'
 import './SiteChrome.css'
 
 export default function SiteHeader() {
@@ -7,8 +7,7 @@ export default function SiteHeader() {
     <header className="lp-nav">
       <div className="container lp-nav__row">
         <Link to="/" className="lp-logo">
-          <Star className="lp-logo__star" />
-          BlueSignDrop
+          <img src={logo} alt="BlueSignDrop" className="lp-logo__img" />
         </Link>
         <nav className="lp-nav__links">
           <a href="/#how">How it Works</a>

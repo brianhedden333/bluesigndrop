@@ -10,7 +10,7 @@ const SIZES = [
 ]
 
 const STYLES = [
-  { id: 'red', label: 'Bold Blue with white and red', desc: 'Navy field with a red banner', swatch: ['#1e3a5f', '#b0242f', '#ffffff'] },
+  { id: 'red', label: 'Bold Blue', desc: 'Navy field with white text', swatch: ['#1e3a5f', '#b0242f', '#ffffff'] },
 ]
 
 function bulkDiscount(qty) {
@@ -187,6 +187,10 @@ export default function SelligmanForAG() {
                   <div className="sg-order-summary__row">
                     <span>{qty} &times; {SIZES.find((s) => s.id === size).label} ({STYLES.find((s) => s.id === style).label})</span>
                     <span>${pricing.signsTotal.toFixed(2)}</span>
+                  </div>
+                  <div className="sg-order-summary__row">
+                    <span>1 &times; H-Stakes</span>
+                    <span>Included</span>
                   </div>
                   <div className="sg-order-summary__row">
                     <span>Shipping</span>

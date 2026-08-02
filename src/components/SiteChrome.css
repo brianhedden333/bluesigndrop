@@ -30,6 +30,12 @@
   font-size: 1.1rem;
 }
 
+.lp-logo__img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
 .lp-nav__links {
   display: flex;
   align-items: center;
