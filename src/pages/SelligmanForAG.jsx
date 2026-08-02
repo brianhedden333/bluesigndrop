@@ -9,6 +9,8 @@ const SIZES = [
   { id: '18x24', label: '18" x 24"', desc: 'Standard yard sign', price: 20 },
 ]
 
+const SALES_TAX_RATE = 0.0825
+
 const STYLES = [
   { id: 'red', label: 'Bold Blue', desc: 'Navy field with white text', swatch: ['#1e3a5f', '#b0242f', '#ffffff'] },
 ]
@@ -45,8 +47,9 @@ export default function SelligmanForAG() {
     const sizeObj = SIZES.find((s) => s.id === size)
     const unit = sizeObj.price - bulkDiscount(qty)
     const signsTotal = unit * qty
-    const total = signsTotal
-    return { unit, signsTotal, total, discount: bulkDiscount(qty) }
+    const salesTax = signsTotal * SALES_TAX_RATE
+    const total = signsTotal + salesTax
+    return { unit, signsTotal, salesTax, total, discount: bulkDiscount(qty) }
   }, [size, qty])
 
   function updateField(field, value) {
@@ -195,6 +198,10 @@ export default function SelligmanForAG() {
                   <div className="sg-order-summary__row">
                     <span>Shipping</span>
                     <span>FREE</span>
+                  </div>
+                  <div className="sg-order-summary__row">
+                    <span>Sales tax</span>
+                    <span>${pricing.salesTax.toFixed(2)}</span>
                   </div>
                   <div className="sg-order-summary__row sg-order-summary__row--total">
                     <span>Total</span>

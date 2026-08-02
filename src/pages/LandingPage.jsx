@@ -156,7 +156,7 @@ export default function LandingPage() {
             <div className="lp-section__head">
               <span className="eyebrow lp-section__eyebrow lp-section__eyebrow--on-navy">Built for campaigns</span>
               <h2 className="lp-section__title lp-section__title--on-navy">
-                Everything a field team needs, none of the logistics
+                Exactly what a field team needs, no added logistics
               </h2>
             </div>
             <div className="lp-features">

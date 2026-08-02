@@ -404,6 +404,12 @@
   gap: 1rem;
 }
 
+@media (max-width: 560px) {
+  .sg-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sg-input {
   display: flex;
   flex-direction: column;
