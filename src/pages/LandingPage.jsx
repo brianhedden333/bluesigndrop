@@ -179,11 +179,11 @@ export default function LandingPage() {
 
             <div className="lp-deposit">
               <div className="lp-deposit__amount">
-                $1,000<small>/ 50-sign deposit</small>
+                $1,000<small>/ 40-sign deposit</small>
               </div>
               <p className="lp-deposit__copy">
                 Every campaign starts with a refundable $1,000 deposit &mdash; enough to cover your
-                first 50 signs at $20 each. From there, it&rsquo;s your call how those signs get paid for.
+                first 40 signs at $25 each. From there, it&rsquo;s your call how those signs get paid for.
               </p>
             </div>
 

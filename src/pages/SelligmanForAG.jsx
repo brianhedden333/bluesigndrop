@@ -6,7 +6,7 @@ import signPhoto from '../assets/washington-sign.jpg'
 import './SelligmanForAG.css'
 
 const SIZES = [
-  { id: '18x24', label: '18" x 24"', desc: 'Standard yard sign', price: 20 },
+  { id: '18x24', label: '18" x 24"', desc: 'Standard yard sign', price: 25 },
 ]
 
 const SALES_TAX_RATE = 0.0825

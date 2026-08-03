@@ -98,7 +98,7 @@ export default function CreateAccountPage() {
           <span className="eyebrow ca-intro__eyebrow"><Star /> Reserve your spot</span>
           <h1 className="ca-intro__title">Create Your Account</h1>
           <p className="ca-intro__sub">
-            A refundable $1,000 deposit reserves your first 50 signs and gets your branded order page built.
+            A refundable $1,000 deposit reserves your first 40 signs and gets your branded order page built.
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export default function CreateAccountPage() {
             <fieldset className="ca-fieldset">
               <legend>$1,000 deposit</legend>
               <p className="ca-deposit-note">
-                Covers your first 50 signs at $20 each. Refundable once those 50 signs ship &mdash; or convert it
+                Covers your first 40 signs at $25 each. Refundable once those 40 signs ship &mdash; or convert it
                 into a promo code, your call.
               </p>
               <div className="ca-inputs">
