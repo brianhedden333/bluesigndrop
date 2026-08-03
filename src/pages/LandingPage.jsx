@@ -13,7 +13,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Create your account',
-    body: 'Enter your campaign info, upload your sign graphic, we build your custom order page.',
+    body: 'Enter your campaign info, upload your sign graphic, and pay a deposit. We build your custom order page within 24 hours.',
   },
   {
     n: '02',
@@ -141,6 +141,7 @@ export default function LandingPage() {
                 <li key={s.n} className="lp-steps__item">
                   <span className="lp-steps__n">{s.n}</span>
                   <h3>{s.title}</h3>
+                  {s.n === '01' && <span className="lp-steps__badge">Takes 5 Minutes!</span>}
                   <p>{s.body}</p>
                   {s.n === '01' && (
                     <Link to="/createaccount" className="btn btn-primary lp-steps__cta">Get Started</Link>

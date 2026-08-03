@@ -97,6 +97,7 @@ export default function CreateAccountPage() {
         <div className="ca-intro">
           <span className="eyebrow ca-intro__eyebrow"><Star /> Reserve your spot</span>
           <h1 className="ca-intro__title">Create Your Account</h1>
+          <span className="ca-intro__badge">Takes 5 Minutes!</span>
           <p className="ca-intro__sub">
             A refundable $1,000 deposit reserves your first 40 signs and gets your branded order page built.
           </p>

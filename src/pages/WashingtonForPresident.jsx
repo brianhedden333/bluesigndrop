@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { US_STATES } from '../constants.js'
 import Star from '../components/Star.jsx'
 import signPhoto from '../assets/washington-sign.jpg'
-import './SelligmanForAG.css'
+import './WashingtonForPresident.css'
 
 const SIZES = [
   { id: '18x24', label: '18" x 24"', desc: 'Standard yard sign', price: 25 },
@@ -29,7 +29,7 @@ function SignPreview() {
   )
 }
 
-export default function SelligmanForAG() {
+export default function WashingtonForPresident() {
   const [size, setSize] = useState('18x24')
   const [style, setStyle] = useState('red')
   const [qty, setQty] = useState(1)

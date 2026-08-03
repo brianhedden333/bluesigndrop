@@ -20,6 +20,20 @@
   color: var(--navy-900);
 }
 
+.ca-intro__badge {
+  display: inline-block;
+  background: var(--gold-500);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  margin-top: 0.9rem;
+}
+
 .ca-intro__sub {
   margin-top: 0.9rem;
   color: #3a3f45;
