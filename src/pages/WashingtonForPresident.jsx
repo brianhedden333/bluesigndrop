@@ -6,10 +6,21 @@ import signPhoto from '../assets/washington-sign.jpg'
 import logo from '../assets/washington-logo.png'
 import './WashingtonForPresident.css'
 
-const FULFILLMENT_FEE = 4.00
 const AVG_SHIPPING = 7.50
 const TAX_RATE = 0.0825
 const DONATION_PRESETS = [5, 10, 25, 50, 100, 250, 500, 1000]
+
+// Fee for a single box: we stock boxes of 1, 4, and 8 signs, so any
+// quantity 1-8 has a set box price. Larger orders decompose into as
+// many boxes of 8 as possible, plus one smaller box for the remainder.
+const FEE_TABLE = { 1: 4, 2: 8, 3: 9, 4: 10, 5: 12, 6: 13, 7: 14, 8: 16 }
+
+function calcFulfillmentFee(qty) {
+  if (qty <= 0) return 0
+  const fullBoxesOf8 = Math.floor(qty / 8)
+  const remainder = qty % 8
+  return fullBoxesOf8 * FEE_TABLE[8] + (remainder > 0 ? FEE_TABLE[remainder] : 0)
+}
 
 export default function WashingtonForPresident() {
   const [qty, setQty] = useState(1)
@@ -37,7 +48,7 @@ export default function WashingtonForPresident() {
   }, [form.address1, form.city, form.state, form.zip])
 
   const pricing = useMemo(() => {
-    const fulfillment = FULFILLMENT_FEE * qty
+    const fulfillment = calcFulfillmentFee(qty)
     const tax = fulfillment * TAX_RATE
     const shipping = hasAddress ? AVG_SHIPPING * qty : 0
     const total = fulfillment + tax + shipping + donation
@@ -281,12 +292,12 @@ export default function WashingtonForPresident() {
                     <input
                       type="number"
                       min="1"
-                      max="10"
+                      max="50"
                       value={qty}
-                      onChange={(e) => setQty(Math.max(1, Math.min(10, Number(e.target.value) || 1)))}
+                      onChange={(e) => setQty(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
                       aria-label="Quantity"
                     />
-                    <button type="button" onClick={() => setQty((q) => Math.min(10, q + 1))} aria-label="Increase quantity">+</button>
+                    <button type="button" onClick={() => setQty((q) => Math.min(50, q + 1))} aria-label="Increase quantity">+</button>
                   </div>
                 </div>
                 <span className="sg-summary-item__price">FREE</span>
@@ -298,6 +309,11 @@ export default function WashingtonForPresident() {
                 <span>Fulfillment fee</span>
                 <span>${pricing.fulfillment.toFixed(2)}</span>
               </div>
+              {qty > 1 && (
+                <div className="sg-order-summary__row sg-order-summary__row--sub">
+                  <span>${(pricing.fulfillment / qty).toFixed(2)} per sign</span>
+                </div>
+              )}
               <div className="sg-order-summary__row">
                 <span>Sales tax</span>
                 <span>${pricing.tax.toFixed(2)}</span>
@@ -319,11 +335,15 @@ export default function WashingtonForPresident() {
             </div>
           </aside>
         </form>
+
+        <div className="sg-goback">
+          <Link to="/#pricing-cta" className="btn sg-goback__btn">&larr; Go Back</Link>
+        </div>
       </main>
 
       <footer className="sg-topbar">
         <div className="container sg-topbar__row">
-          <span>Paid for by Washington for President. Not authorized by any candidate or candidate&rsquo;s committee.</span>
+          <span>Paid for by Washington for President.</span>
           <Link to="/" className="sg-topbar__powered">
             Fulfillment by <strong>BlueSignDrop</strong>
           </Link>

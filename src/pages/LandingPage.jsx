@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import Star from '../components/Star.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
@@ -27,7 +27,7 @@ const STEPS = [
   {
     n: '03',
     title: 'Supporters check out',
-    body: 'Supporters pay a flat $4 fulfillment fee plus real shipping cost (average $7.50) — no markup on the sign itself, ever.',
+    body: 'Supporters pay a per-sign fulfillment fee starting at $4 plus real shipping cost (average $7.50) — no markup on the sign itself, ever.',
   },
   {
     n: '04',
@@ -54,8 +54,8 @@ const FEATURES = [
     body: 'Real-time order totals and remaining inventory, exportable for your field team, updated the moment an order lands.',
   },
   {
-    title: 'Flat $4 fee, no markup',
-    body: 'Supporters pay one flat fulfillment fee plus real shipping cost — we never mark up the sign itself.',
+    title: 'Fulfillment fee starts at $4, no markup',
+    body: 'Supporters pay a per-sign fulfillment fee starting at $4, plus real shipping cost — we never mark up the sign itself.',
   },
   {
     title: 'Low-stock alerts',
@@ -70,7 +70,7 @@ const FAQS = [
   },
   {
     q: 'How much does it cost my supporters?',
-    a: 'A flat $4 fulfillment fee plus real shipping cost, about $7.50 on average. The sign itself is free to them — your campaign already paid for it.',
+    a: 'A per-sign fulfillment fee starting at $4 for a single sign, increasing as a supporter orders more at once to cover additional packaging, plus real shipping cost (about $7.50 on average). The sign itself is free to them — your campaign already paid for it.',
   },
   {
     q: 'How fast do orders ship?',
@@ -112,6 +112,18 @@ function FaqItem({ q, a, isOpen, onToggle }) {
 
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState(0)
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash === '#pricing-cta') {
+      const el = document.getElementById('pricing-cta')
+      if (el) {
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: 'auto', block: 'end' })
+        })
+      }
+    }
+  }, [location])
 
   return (
     <div className="lp">
@@ -219,52 +231,33 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="pricing" className="lp-section">
-          <div className="container">
-            <div className="lp-section__head">
-              <span className="eyebrow lp-section__eyebrow">Pricing</span>
-              <h2 className="lp-section__title">One flat fee. No markup, ever.</h2>
-            </div>
-
-            <div className="lp-price">
-              <div className="lp-price__deposit">
-                <div className="lp-price__deposit-amount">
-                  $1,000<small>refundable deposit</small>
-                </div>
-                <p className="lp-price__deposit-copy">
-                  Reserves your account when you sign up &mdash; fully refunded once 250 signs have
-                  shipped to your supporters.
-                </p>
-              </div>
-
-              <div className="lp-price__card">
-                <div className="lp-price__row">
-                  <span>18x24 sign + H-stake</span>
-                  <span>Already paid for by your campaign</span>
-                </div>
-                <div className="lp-price__row">
-                  <span>Fulfillment fee</span>
-                  <span>$4.00 flat</span>
-                </div>
-                <div className="lp-price__row">
-                  <span>Shipping (real carrier rate)</span>
-                  <span>~$7.50 avg</span>
-                </div>
-                <div className="lp-price__row lp-price__row--total">
-                  <span>Supporter pays</span>
-                  <span>~$11.50 avg</span>
-                </div>
-              </div>
-              <p className="lp-price__copy">
-                You handle your bulk sign order and ship it to our warehouse &mdash; that&rsquo;s the only
-                cost on your end besides the refundable deposit. We handle the picking, packing, and
-                shipping for a flat $4 fee per order. Supporters only ever cover real shipping cost on
-                top of that. No per-sign markup, no hidden fees, no exceptions.
+        <section id="donations" className="lp-section">
+          <div className="container lp-donate">
+            <div className="lp-donate__copy">
+              <span className="eyebrow lp-section__eyebrow"><Star /> The best part</span>
+              <h2 className="lp-section__title">Turn every sign request into a donation, too</h2>
+              <p className="lp-donate__text">
+                Every white-labeled order page includes a built-in donation prompt. Supporters
+                requesting a free sign can add $5, $10, $25, or any amount right at checkout &mdash;
+                no separate ActBlue link to share, no extra step for your team.
               </p>
+              <ul className="lp-donate__list">
+                <li><Star className="lp-donate__list-icon" /> Preset and custom donation amounts, built right into the order page</li>
+                <li><Star className="lp-donate__list-icon" /> FEC-style occupation and employer capture, but only when a donation is added</li>
+                <li><Star className="lp-donate__list-icon" /> Zero setup &mdash; it&rsquo;s on by default for every campaign, no integration required</li>
+              </ul>
+              <Link to="/washington-for-president" className="btn btn-primary">See It On The Sample Page &rarr;</Link>
             </div>
 
-            <div className="lp-plans__cta">
-              <Link to="/contact" className="btn btn-primary">Get Started</Link>
+            <div className="lp-donate__visual">
+              <div className="lp-donate__card">
+                <p className="lp-donate__card-prompt">Would you like to add an additional donation to the campaign?</p>
+                <div className="lp-donate__chips">
+                  {[5, 10, 25, 50, 100, 250].map((amt) => (
+                    <span key={amt} className={`lp-donate__chip ${amt === 25 ? 'is-active' : ''}`}>${amt}</span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -290,11 +283,63 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="faq" className="lp-section">
+        <section id="pricing" className="lp-section">
+          <div className="container">
+            <div className="lp-section__head">
+              <span className="eyebrow lp-section__eyebrow">Pricing</span>
+              <h2 className="lp-section__title">Per-sign pricing starting at $4. No markup, ever.</h2>
+            </div>
+
+            <div className="lp-price">
+              <div className="lp-price__card">
+                <div className="lp-price__row">
+                  <span>18x24 sign + H-stake</span>
+                  <span>Already paid for by your campaign</span>
+                </div>
+                <div className="lp-price__row">
+                  <span>Fulfillment fee (bulk pricing applied)</span>
+                  <span>Starts at $4.00</span>
+                </div>
+                <div className="lp-price__row">
+                  <span>Shipping (real carrier rate)</span>
+                  <span>~$7.50 avg</span>
+                </div>
+                <div className="lp-price__row lp-price__row--total">
+                  <span>Supporter pays (1 sign)</span>
+                  <span>~$11.50 avg</span>
+                </div>
+              </div>
+              <p className="lp-price__copy">
+                You handle your bulk sign order and ship it to our warehouse &mdash; that&rsquo;s the only
+                cost on your end besides the refundable deposit. We handle the picking, packing, and
+                shipping for a fee starting at $4 for a single sign, increasing as a supporter orders
+                more at once to cover additional packaging. Supporters only ever cover real shipping cost
+                on top of that. See the exact pricing by quantity on the{' '}
+                <Link to="/washington-for-president">sample order page</Link>.
+              </p>
+
+              <div className="lp-price__deposit lp-price__deposit--spaced">
+                <div className="lp-price__deposit-amount">
+                  $1,000<small>refundable deposit</small>
+                </div>
+                <p className="lp-price__deposit-copy">
+                  Reserves your account when you sign up &mdash; fully refunded once 250 signs have
+                  shipped to your supporters.
+                </p>
+              </div>
+            </div>
+
+            <div id="pricing-cta" className="lp-plans__cta">
+              <Link to="/contact" className="btn btn-primary">Get Started</Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="lp-section lp-section--navy grain">
           <div className="container lp-faq-container">
             <div className="lp-section__head">
-              <span className="eyebrow lp-section__eyebrow">FAQ</span>
-              <h2 className="lp-section__title">Common questions</h2>
+              <span className="eyebrow lp-section__eyebrow lp-section__eyebrow--on-navy">FAQ</span>
+              <h2 className="lp-section__title lp-section__title--on-navy">Common questions</h2>
             </div>
             <div className="lp-faq">
               {FAQS.map((f, i) => (

@@ -250,7 +250,9 @@
 }
 
 .lp-steps__cta {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
   margin-top: 1.1rem;
   padding: 0.55em 1.1em;
   font-size: 0.82rem;
@@ -355,6 +357,88 @@
   }
 }
 
+/* ---------- Donation passthrough ---------- */
+.lp-donate {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.lp-donate__text {
+  margin-block: 1.2rem 1.4rem;
+  color: #3a3f45;
+  max-width: 480px;
+}
+
+.lp-donate__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+  max-width: 480px;
+}
+
+.lp-donate__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.4;
+}
+
+.lp-donate__list-icon {
+  color: var(--brick-500);
+  font-size: 0.65rem;
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+.lp-donate__card {
+  background: var(--navy-900);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  box-shadow: var(--shadow-hard);
+}
+
+.lp-donate__card-prompt {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cream-100);
+  margin-bottom: 1.2rem;
+}
+
+.lp-donate__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lp-donate__chip {
+  border: 1.5px solid var(--navy-600);
+  background: var(--navy-800);
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--cream-200);
+}
+
+.lp-donate__chip.is-active {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .lp-donate {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Pricing ---------- */
 .lp-price {
   max-width: 560px;
@@ -373,6 +457,10 @@
   padding: 1.5rem 1.75rem;
   margin-bottom: 1.5rem;
   text-align: left;
+}
+
+.lp-price__deposit--spaced {
+  margin-top: 2.5rem;
 }
 
 .lp-price__deposit-amount {

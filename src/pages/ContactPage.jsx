@@ -105,16 +105,21 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
-              <input
-                type="text"
-                name="_gotcha"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                value={form._gotcha}
-                onChange={(e) => updateField('_gotcha', e.target.value)}
-                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
-              />
+              <div style={{ display: 'none' }} aria-hidden="true">
+                <label htmlFor="f-gotcha">Leave this field blank</label>
+                <input
+                  id="f-gotcha"
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-form-type="other"
+                  value={form._gotcha}
+                  onChange={(e) => updateField('_gotcha', e.target.value)}
+                />
+              </div>
               <fieldset className="cp-fieldset cp-fieldset--first">
                 <legend>About the race</legend>
                 <div className="cp-inputs">
