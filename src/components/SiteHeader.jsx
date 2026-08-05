@@ -13,6 +13,7 @@ export default function SiteHeader() {
           <a href="/#how">How it Works</a>
           <a href="/#features">Features</a>
           <a href="/#pricing">Pricing</a>
+          <a href="/#faq">FAQ</a>
           <Link to="/washington-for-president">Sample Campaign</Link>
         </nav>
         <Link to="/contact" className="btn btn-primary lp-nav__cta">Get Started</Link>

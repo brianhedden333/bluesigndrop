@@ -1,8 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Star from '../components/Star.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
-import { PLANS } from '../constants.js'
 import yardSignPhoto from '../assets/democratic-campaign-yard-sign-18x24.png'
 import samplePageScreenshot from '../assets/sample-page-screenshot.jpg'
 import './LandingPage.css'
@@ -13,7 +13,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Create your account',
-    body: 'Enter your campaign info, upload your sign graphic, and pay a deposit. We build your custom order page within 24 hours.',
+    body: 'Tell us about your campaign, pay a refundable deposit, then ship your bulk 18x24 signs and H-stakes to our warehouse. No printing on our end — just fulfillment.',
   },
   {
     n: '02',
@@ -22,48 +22,97 @@ const STEPS = [
         Share your <Link to="/washington-for-president" className="lp-steps__link">Order Page</Link>
       </>
     ),
-    body: 'A branded, white-labeled checkout page goes live at yourcandidate.signdrop.com which you can share with your hard-to-reach supporters.',
+    body: 'A branded order page goes live at yourcampaign.bluesigndrop.com — or your own custom domain — ready to share with supporters.',
   },
   {
     n: '03',
     title: 'Supporters check out',
-    body: 'Voters and supporters order straight from the page. No minimum orders. No hidden fees. Bulk savings options.',
+    body: 'Supporters pay a flat $4 fulfillment fee plus real shipping cost (average $7.50) — no markup on the sign itself, ever.',
   },
   {
     n: '04',
-    title: 'We print & ship it',
-    body: 'High quality vinyl signs, UV-stable, and collapsable metal H-stakes. Out the door in 24–48 hours, tracked to every doorstep.',
+    title: 'We fulfill it',
+    body: 'We pick, pack, and ship within 24 hours of the order, while supplies last. Signs typically arrive within 5 business days.',
   },
 ]
 
 const FEATURES = [
   {
-    title: 'Zero inventory risk',
-    body: 'No pallets in the campaign office. No leftover signs after election night. We print to order, every time.',
+    title: 'Zero inventory at HQ',
+    body: 'No pallets in the campaign office. No leftover signs cluttering headquarters after election night — your inventory lives in our warehouse, not yours.',
   },
   {
     title: 'Address-verified fulfillment',
-    body: 'Every order runs through USPS address validation before it prints, so nothing bounces back undeliverable.',
+    body: 'Every order runs through USPS address validation before it ships, so nothing bounces back undeliverable.',
   },
   {
     title: 'White-label checkout',
-    body: 'Your candidate’s colors, your disclaimer language, your domain.',
+    body: 'Your candidate’s colors, your disclaimer language, your own subdomain or custom domain.',
   },
   {
     title: 'Live order dashboard',
-    body: 'Real-time totals by precinct and ZIP, exportable for your field team, updated the moment an order lands.',
+    body: 'Real-time order totals and remaining inventory, exportable for your field team, updated the moment an order lands.',
   },
   {
-    title: 'Volume pricing, automatic',
-    body: 'Price breaks kick in at 3, 10, and 50 signs — no coupon codes, no calls to a sales rep.',
+    title: 'Flat $4 fee, no markup',
+    body: 'Supporters pay one flat fulfillment fee plus real shipping cost — we never mark up the sign itself.',
   },
   {
-    title: 'Free digital proofs',
-    body: 'Every sign gets a proof emailed for approval before it goes to press, so a typo never ends up on 500 lawns.',
+    title: 'Low-stock alerts',
+    body: "We'll flag it before your warehouse inventory runs out, so you can ship more signs before supporters see “out of stock.”",
   },
 ]
 
+const FAQS = [
+  {
+    q: 'Do you print the signs?',
+    a: 'No — BlueSignDrop is fulfillment only. You order your 18x24 corrugated signs and H-stakes in bulk from your own printer, then ship them to our warehouse for storage.',
+  },
+  {
+    q: 'How much does it cost my supporters?',
+    a: 'A flat $4 fulfillment fee plus real shipping cost, about $7.50 on average. The sign itself is free to them — your campaign already paid for it.',
+  },
+  {
+    q: 'How fast do orders ship?',
+    a: 'We pick, pack, and ship within 24 hours of the order, while supplies last.',
+  },
+  {
+    q: 'How long until supporters receive their sign?',
+    a: 'Usually within 5 business days.',
+  },
+  {
+    q: 'What happens if we run out of inventory?',
+    a: "Orders pause until you ship more signs and H-stakes to our warehouse. We'll send a low-stock alert before that happens so you can stay ahead of it.",
+  },
+  {
+    q: 'Can I use my own domain instead of a bluesigndrop.com subdomain?',
+    a: 'Yes. You can use a free yourcampaign.bluesigndrop.com subdomain, or point your own custom domain — like signs.yourcampaign.com — at your order page.',
+  },
+  {
+    q: 'Is there a cost to create an account?',
+    a: 'A $1,000 refundable deposit reserves your account. It’s fully refunded once 250 signs have shipped to your supporters. Beyond that, you only pay for your own bulk sign order and the shipping to get it to our warehouse.',
+  },
+  {
+    q: 'Do you handle campaign finance disclaimers?',
+    a: 'Your white-labeled order page includes your own "paid for by" disclaimer language, so it stays compliant with your state’s requirements.',
+  },
+]
+
+function FaqItem({ q, a, isOpen, onToggle }) {
+  return (
+    <div className={`lp-faq__item ${isOpen ? 'is-open' : ''}`}>
+      <button type="button" className="lp-faq__question" onClick={onToggle} aria-expanded={isOpen}>
+        <span>{q}</span>
+        <span className="lp-faq__icon">{isOpen ? '−' : '+'}</span>
+      </button>
+      {isOpen && <p className="lp-faq__answer">{a}</p>}
+    </div>
+  )
+}
+
 export default function LandingPage() {
+  const [openFaq, setOpenFaq] = useState(0)
+
   return (
     <div className="lp">
       <SiteHeader />
@@ -78,7 +127,7 @@ export default function LandingPage() {
           <div className="container lp-hero__content">
             <div className="lp-hero__text">
               <span className="eyebrow lp-hero__eyebrow">
-                <Star /> Yard Sign Dropshipping for Democratic campaigns
+                <Star /> Yard Sign Fulfillment for Democratic Campaigns
               </span>
               <h1 className="lp-hero__title">
                 <span className="lp-hero__title-line">Yard Sign Distribution,</span>
@@ -86,7 +135,7 @@ export default function LandingPage() {
                 <span className="lp-hero__title-accent">Solved.</span>
               </h1>
               <ul className="lp-hero__zeros">
-                <li><Star className="lp-hero__zeros-icon" /> No inventory</li>
+                <li><Star className="lp-hero__zeros-icon" /> No storage headaches</li>
                 <li><Star className="lp-hero__zeros-icon" /> No volunteers needed</li>
                 <li><Star className="lp-hero__zeros-icon" /> No hassle</li>
               </ul>
@@ -96,16 +145,16 @@ export default function LandingPage() {
               </div>
               <dl className="lp-hero__stats">
                 <div>
-                  <dt>24&ndash;48hr</dt>
-                  <dd>print &amp; ship</dd>
+                  <dt>24hr</dt>
+                  <dd>order to ship-out</dd>
                 </div>
                 <div>
                   <dt>18x24</dt>
                   <dd>Standard Yard Size<br />with metal H-stakes</dd>
                 </div>
                 <div>
-                  <dt>100%</dt>
-                  <dd>union manufactured in the USA</dd>
+                  <dt>5 days</dt>
+                  <dd>average delivery time</dd>
                 </div>
               </dl>
             </div>
@@ -141,7 +190,6 @@ export default function LandingPage() {
                 <li key={s.n} className="lp-steps__item">
                   <span className="lp-steps__n">{s.n}</span>
                   <h3>{s.title}</h3>
-                  {s.n === '01' && <span className="lp-steps__badge">Takes 5 Minutes!</span>}
                   <p>{s.body}</p>
                   {s.n === '01' && (
                     <Link to="/createaccount" className="btn btn-primary lp-steps__cta">Get Started</Link>
@@ -175,29 +223,44 @@ export default function LandingPage() {
           <div className="container">
             <div className="lp-section__head">
               <span className="eyebrow lp-section__eyebrow">Pricing</span>
-              <h2 className="lp-section__title">One deposit. Three ways to get signs on lawns.</h2>
+              <h2 className="lp-section__title">One flat fee. No markup, ever.</h2>
             </div>
 
-            <div className="lp-deposit">
-              <div className="lp-deposit__amount">
-                $1,000<small>/ 40-sign deposit</small>
-              </div>
-              <p className="lp-deposit__copy">
-                Every campaign starts with a refundable $1,000 deposit &mdash; enough to cover your
-                first 40 signs at $25 each. From there, it&rsquo;s your call how those signs get paid for.
-              </p>
-            </div>
-
-            <div className="lp-plans">
-              {PLANS.map((p) => (
-                <div key={p.slug} className="lp-plans__card">
-                  <h3>{p.name}</h3>
-                  <div className="lp-plans__price">
-                    <span>{p.headline}</span>
-                  </div>
-                  <p className="lp-plans__blurb">{p.blurb}</p>
+            <div className="lp-price">
+              <div className="lp-price__deposit">
+                <div className="lp-price__deposit-amount">
+                  $1,000<small>refundable deposit</small>
                 </div>
-              ))}
+                <p className="lp-price__deposit-copy">
+                  Reserves your account when you sign up &mdash; fully refunded once 250 signs have
+                  shipped to your supporters.
+                </p>
+              </div>
+
+              <div className="lp-price__card">
+                <div className="lp-price__row">
+                  <span>18x24 sign + H-stake</span>
+                  <span>Already paid for by your campaign</span>
+                </div>
+                <div className="lp-price__row">
+                  <span>Fulfillment fee</span>
+                  <span>$4.00 flat</span>
+                </div>
+                <div className="lp-price__row">
+                  <span>Shipping (real carrier rate)</span>
+                  <span>~$7.50 avg</span>
+                </div>
+                <div className="lp-price__row lp-price__row--total">
+                  <span>Supporter pays</span>
+                  <span>~$11.50 avg</span>
+                </div>
+              </div>
+              <p className="lp-price__copy">
+                You handle your bulk sign order and ship it to our warehouse &mdash; that&rsquo;s the only
+                cost on your end besides the refundable deposit. We handle the picking, packing, and
+                shipping for a flat $4 fee per order. Supporters only ever cover real shipping cost on
+                top of that. No per-sign markup, no hidden fees, no exceptions.
+              </p>
             </div>
 
             <div className="lp-plans__cta">
@@ -213,7 +276,7 @@ export default function LandingPage() {
               <h2 className="lp-section__title lp-section__title--on-navy">Washington for President</h2>
               <p className="lp-sample__copy-text">
                 Every campaign gets a white-labeled order page like this one &mdash; their colors, their
-                candidate, their disclaimer &mdash; with sign selection and checkout built right in.
+                candidate, their disclaimer &mdash; with fulfillment and checkout built right in.
               </p>
               <Link to="/washington-for-president" className="btn btn-primary">Open the Sample Page &rarr;</Link>
             </div>
@@ -224,6 +287,26 @@ export default function LandingPage() {
                 className="lp-sample__screenshot"
               />
             </Link>
+          </div>
+        </section>
+
+        <section id="faq" className="lp-section">
+          <div className="container lp-faq-container">
+            <div className="lp-section__head">
+              <span className="eyebrow lp-section__eyebrow">FAQ</span>
+              <h2 className="lp-section__title">Common questions</h2>
+            </div>
+            <div className="lp-faq">
+              {FAQS.map((f, i) => (
+                <FaqItem
+                  key={f.q}
+                  q={f.q}
+                  a={f.a}
+                  isOpen={openFaq === i}
+                  onToggle={() => setOpenFaq(openFaq === i ? null : i)}
+                />
+              ))}
+            </div>
           </div>
         </section>
 

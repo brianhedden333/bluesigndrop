@@ -1,12 +1,9 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import Star from '../components/Star.jsx'
-import { PLANS, US_STATES } from '../constants.js'
+import { US_STATES } from '../constants.js'
 import './ContactPage.css'
-
-const SIZE_OPTIONS = [...PLANS, { slug: 'unsure', name: 'Not Sure Yet', blurb: "We'll help you figure out the right fit." }]
 
 const BUDGETS = [
   'Under $30,000',
@@ -15,16 +12,8 @@ const BUDGETS = [
   'Over $1 Million',
 ]
 
-function validPlanSlug(value) {
-  return SIZE_OPTIONS.some((p) => p.slug === value) ? value : 'unsure'
-}
-
 export default function ContactPage() {
-  const [searchParams] = useSearchParams()
-  const initialSize = validPlanSlug(searchParams.get('plan'))
-
   const [form, setForm] = useState({
-    size: initialSize,
     candidate: '',
     district: '',
     state: '',
@@ -67,7 +56,6 @@ export default function ContactPage() {
         body: JSON.stringify({
           _subject: 'BlueSignDrop contact request',
           _gotcha: form._gotcha,
-          fundingModel: selectedPlan.name,
           candidate: form.candidate,
           district: form.district,
           state: form.state,
@@ -89,8 +77,6 @@ export default function ContactPage() {
     }
   }
 
-  const selectedPlan = SIZE_OPTIONS.find((p) => p.slug === form.size)
-
   return (
     <div className="cp">
       <SiteHeader />
@@ -100,7 +86,7 @@ export default function ContactPage() {
           <span className="eyebrow cp-intro__eyebrow"><Star /> Let&rsquo;s get your signs moving</span>
           <h1 className="cp-intro__title">Start Your Campaign</h1>
           <p className="cp-intro__sub">
-            Tell us about the race and we&rsquo;ll set up a branded order page within one business day.
+            Tell us about your campaign and we will reply within 1 business day.
           </p>
         </div>
 
@@ -129,26 +115,7 @@ export default function ContactPage() {
                 onChange={(e) => updateField('_gotcha', e.target.value)}
                 style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
               />
-              <fieldset className="cp-field">
-                <legend>How will signs be paid for?</legend>
-                <div className="cp-size-options">
-                  {SIZE_OPTIONS.map((p) => (
-                    <label key={p.slug} className={`cp-size-option ${form.size === p.slug ? 'is-active' : ''}`}>
-                      <input
-                        type="radio"
-                        name="size"
-                        value={p.slug}
-                        checked={form.size === p.slug}
-                        onChange={() => updateField('size', p.slug)}
-                      />
-                      <span className="cp-size-option__name">{p.name}</span>
-                      <span className="cp-size-option__blurb">{p.blurb}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="cp-fieldset">
+              <fieldset className="cp-fieldset cp-fieldset--first">
                 <legend>About the race</legend>
                 <div className="cp-inputs">
                   <TextInput label="Candidate or initiative name" field="candidate" form={form} errors={errors} onChange={updateField} full />

@@ -12,7 +12,7 @@ export default function SiteFooter() {
             BlueSignDrop
           </Link>
           <p className="lp-footer__note">
-            BlueSignDrop is a print-on-demand fulfillment platform. Campaign material is produced for and
+            BlueSignDrop is a warehousing and fulfillment platform. Campaign material is produced for and
             paid for by individual campaigns and committees.
           </p>
         </div>
@@ -20,6 +20,7 @@ export default function SiteFooter() {
           <a href="/#how">How it Works</a>
           <a href="/#features">Features</a>
           <a href="/#pricing">Pricing</a>
+          <a href="/#faq">FAQ</a>
           <Link to="/washington-for-president">Sample Campaign</Link>
           <Link to="/contact">Contact</Link>
         </div>

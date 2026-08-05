@@ -20,20 +20,6 @@
   color: var(--navy-900);
 }
 
-.ca-intro__badge {
-  display: inline-block;
-  background: var(--gold-500);
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.75rem;
-  margin-top: 0.9rem;
-}
-
 .ca-intro__sub {
   margin-top: 0.9rem;
   color: #3a3f45;
@@ -49,12 +35,7 @@
   padding: clamp(1.6rem, 4vw, 2.6rem);
 }
 
-.ca-field {
-  border: none;
-  margin-bottom: 1.8rem;
-}
-
-.ca-field legend, .ca-fieldset legend {
+.ca-fieldset legend {
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.03em;
@@ -64,67 +45,58 @@
   padding: 0;
 }
 
-/* ---------- Account type ---------- */
-.ca-plan-options {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.85rem;
-}
-
-.ca-plan-option {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  border: 1.5px solid var(--cream-300);
-  border-radius: 10px;
-  padding: 1rem 1.1rem;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.ca-plan-option input {
-  position: absolute;
-  opacity: 0;
-}
-
-.ca-plan-option.is-active {
-  border-color: var(--navy-700);
-  background: var(--cream-200);
-}
-
-.ca-plan-option__name {
-  font-weight: 700;
-  font-size: 0.94rem;
-  color: var(--navy-900);
-}
-
-.ca-plan-option__headline {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  color: var(--brick-500);
-  margin-top: 0.15rem;
-}
-
-.ca-plan-option__blurb {
-  font-size: 0.76rem;
-  color: #6b7480;
-  line-height: 1.4;
-  margin-top: 0.2rem;
-}
-
-@media (max-width: 700px) {
-  .ca-plan-options {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- Fieldsets / inputs (shared) ---------- */
 .ca-fieldset {
   border: none;
   border-top: 1px solid var(--cream-300);
   padding-top: 1.4rem;
   margin-bottom: 1.4rem;
+}
+
+.ca-fieldset--first {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* ---------- Subdomain picker ---------- */
+.ca-subdomain {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--cream-300);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cream-100);
+}
+
+.ca-subdomain input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.ca-subdomain input:focus {
+  outline: none;
+}
+
+.ca-subdomain input:disabled {
+  color: #a8afba;
+}
+
+.ca-subdomain__suffix {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7480;
+  background: var(--cream-200);
+  white-space: nowrap;
 }
 
 .ca-inputs {
@@ -318,14 +290,6 @@
 
 .ca-files__remove:hover {
   color: var(--brick-500);
-}
-
-/* ---------- Deposit ---------- */
-.ca-deposit-note {
-  font-size: 0.86rem;
-  color: #6b7480;
-  margin-bottom: 1.1rem;
-  max-width: 520px;
 }
 
 .ca-fineprint {

@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import Star from '../components/Star.jsx'
-import { PLANS, US_STATES } from '../constants.js'
+import { US_STATES } from '../constants.js'
 import './CreateAccountPage.css'
 
-function validPlanSlug(value) {
-  return PLANS.some((p) => p.slug === value) ? value : PLANS[0].slug
+function slugify(value) {
+  return value.toLowerCase().replace(/[^a-z0-9-]/g, '')
 }
 
 function formatBytes(bytes) {
@@ -17,23 +16,18 @@ function formatBytes(bytes) {
 }
 
 export default function CreateAccountPage() {
-  const [searchParams] = useSearchParams()
-  const [accountType, setAccountType] = useState(validPlanSlug(searchParams.get('plan')))
-  const [wantsCustomCode, setWantsCustomCode] = useState(false)
-  const [promoCode, setPromoCode] = useState('')
+  const [wantsCustomDomain, setWantsCustomDomain] = useState(false)
   const [images, setImages] = useState([])
   const [dragActive, setDragActive] = useState(false)
 
   const [form, setForm] = useState({
     candidate: '', district: '', state: '',
+    subdomain: '', customDomain: '',
+    signCount: '', stakeCount: '',
     name: '', email: '', phone: '',
-    card: '', exp: '', cvc: '', zip: '',
   })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
-
-  const showPromoSection = accountType === 'free-signs' || accountType === 'campaign-pays'
-  const selectedPlan = PLANS.find((p) => p.slug === accountType)
 
   function updateField(field, value) {
     setForm((f) => ({ ...f, [field]: value }))
@@ -72,14 +66,15 @@ export default function CreateAccountPage() {
   }
 
   function validate() {
-    const req = ['candidate', 'district', 'state', 'name', 'email', 'phone', 'card', 'exp', 'cvc', 'zip']
+    const req = ['candidate', 'district', 'state', 'signCount', 'stakeCount', 'name', 'email', 'phone']
     const next = {}
     req.forEach((k) => {
       if (!form[k] || !form[k].trim()) next[k] = 'Required'
     })
+    if (!wantsCustomDomain && !form.subdomain.trim()) next.subdomain = 'Required'
+    if (wantsCustomDomain && !form.customDomain.trim()) next.customDomain = 'Required'
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email'
     if (images.length === 0) next.images = 'Upload at least one campaign graphic'
-    if (showPromoSection && wantsCustomCode && !promoCode.trim()) next.promoCode = 'Enter a code or uncheck this option'
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -97,61 +92,51 @@ export default function CreateAccountPage() {
         <div className="ca-intro">
           <span className="eyebrow ca-intro__eyebrow"><Star /> Reserve your spot</span>
           <h1 className="ca-intro__title">Create Your Account</h1>
-          <span className="ca-intro__badge">Takes 5 Minutes!</span>
           <p className="ca-intro__sub">
-            A refundable $1,000 deposit reserves your first 40 signs and gets your branded order page built.
+            A $1,000 refundable deposit reserves your account &mdash; refunded once 250 signs have
+            shipped to your supporters.
           </p>
         </div>
 
         <div className="ca-panel">
           <form onSubmit={handleSubmit} noValidate>
-            <fieldset className="ca-field">
-              <legend>Account type</legend>
-              <div className="ca-plan-options">
-                {PLANS.map((p) => (
-                  <label key={p.slug} className={`ca-plan-option ${accountType === p.slug ? 'is-active' : ''}`}>
-                    <input
-                      type="radio"
-                      name="accountType"
-                      value={p.slug}
-                      checked={accountType === p.slug}
-                      onChange={() => setAccountType(p.slug)}
-                    />
-                    <span className="ca-plan-option__name">{p.name}</span>
-                    <span className="ca-plan-option__headline">{p.headline}</span>
-                    <span className="ca-plan-option__blurb">{p.blurb}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            {showPromoSection && (
-              <fieldset className="ca-fieldset">
-                <legend>Promo code</legend>
-                <label className="ca-checkbox">
+            <fieldset className="ca-fieldset ca-fieldset--first">
+              <legend>Your order page</legend>
+              <div className={`ca-input ${errors.subdomain ? 'has-error' : ''}`}>
+                <label htmlFor="subdomain">Choose your subdomain<span className="ca-req">*</span></label>
+                <div className="ca-subdomain">
                   <input
-                    type="checkbox"
-                    checked={wantsCustomCode}
-                    onChange={(e) => setWantsCustomCode(e.target.checked)}
+                    id="subdomain"
+                    value={form.subdomain}
+                    disabled={wantsCustomDomain}
+                    onChange={(e) => updateField('subdomain', slugify(e.target.value))}
+                    placeholder="yourcampaign"
                   />
-                  <span>I&rsquo;d like to choose my own promo code</span>
-                </label>
-                {wantsCustomCode ? (
-                  <div className={`ca-input ${errors.promoCode ? 'has-error' : ''}`}>
-                    <label htmlFor="promoCode">Custom code</label>
-                    <input
-                      id="promoCode"
-                      value={promoCode}
-                      onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
-                      placeholder="e.g. WASHINGTON2024"
-                    />
-                    {errors.promoCode && <span className="ca-error">{errors.promoCode}</span>}
-                  </div>
-                ) : (
-                  <p className="ca-hint">No problem &mdash; we&rsquo;ll generate a code for you automatically.</p>
-                )}
-              </fieldset>
-            )}
+                  <span className="ca-subdomain__suffix">.bluesigndrop.com</span>
+                </div>
+                {errors.subdomain && <span className="ca-error">{errors.subdomain}</span>}
+              </div>
+              <label className="ca-checkbox">
+                <input
+                  type="checkbox"
+                  checked={wantsCustomDomain}
+                  onChange={(e) => setWantsCustomDomain(e.target.checked)}
+                />
+                <span>I&rsquo;ll use my own custom domain instead (e.g. signs.yourcampaign.com)</span>
+              </label>
+              {wantsCustomDomain && (
+                <div className={`ca-input ${errors.customDomain ? 'has-error' : ''}`}>
+                  <label htmlFor="customDomain">Custom domain</label>
+                  <input
+                    id="customDomain"
+                    value={form.customDomain}
+                    onChange={(e) => updateField('customDomain', e.target.value)}
+                    placeholder="signs.yourcampaign.com"
+                  />
+                  {errors.customDomain && <span className="ca-error">{errors.customDomain}</span>}
+                </div>
+              )}
+            </fieldset>
 
             <fieldset className="ca-fieldset">
               <legend>Race details</legend>
@@ -167,6 +152,18 @@ export default function CreateAccountPage() {
                   {errors.state && <span className="ca-error">{errors.state}</span>}
                 </div>
               </div>
+            </fieldset>
+
+            <fieldset className="ca-fieldset">
+              <legend>Inventory you&rsquo;re shipping to us</legend>
+              <div className="ca-inputs">
+                <TextInput label="Number of signs" field="signCount" type="number" form={form} errors={errors} onChange={updateField} placeholder="e.g. 500" />
+                <TextInput label="Number of H-stakes" field="stakeCount" type="number" form={form} errors={errors} onChange={updateField} placeholder="e.g. 500" />
+              </div>
+              <p className="ca-hint">
+                We&rsquo;ll email your dedicated warehouse shipping address once your account is created.
+                Orders ship while supplies last, so keep us posted before you run low.
+              </p>
             </fieldset>
 
             <fieldset className="ca-fieldset">
@@ -220,34 +217,22 @@ export default function CreateAccountPage() {
               </div>
             </fieldset>
 
-            <fieldset className="ca-fieldset">
-              <legend>$1,000 deposit</legend>
-              <p className="ca-deposit-note">
-                Covers your first 40 signs at $25 each. Refundable once those 40 signs ship &mdash; or convert it
-                into a promo code, your call.
-              </p>
-              <div className="ca-inputs">
-                <TextInput label="Card number" field="card" form={form} errors={errors} onChange={updateField} full placeholder="4242 4242 4242 4242" />
-                <TextInput label="Expiration" field="exp" form={form} errors={errors} onChange={updateField} placeholder="MM/YY" />
-                <TextInput label="CVC" field="cvc" form={form} errors={errors} onChange={updateField} placeholder="123" />
-                <TextInput label="Billing ZIP" field="zip" form={form} errors={errors} onChange={updateField} />
-              </div>
-            </fieldset>
-
             <p className="ca-fineprint">
               This sample page does not process real payments or upload files anywhere &mdash; it&rsquo;s a demo
-              of the BlueSignDrop account creation flow.
+              of the BlueSignDrop account creation flow. A $1,000 refundable deposit applies to real accounts;
+              we&rsquo;ll follow up with payment details separately.
             </p>
 
             <button type="submit" className="btn btn-primary ca-submit">
-              Create My Account &mdash; $1,000.00
+              Create My Account
             </button>
 
             {submitted && (
               <p className="ca-testnotice">
-                <Star className="ca-testnotice__icon" /> This is a test page &mdash; no account was created and
-                no payment was processed. You selected <strong>{selectedPlan.name}</strong> with {images.length}{' '}
-                image{images.length === 1 ? '' : 's'} uploaded.
+                <Star className="ca-testnotice__icon" /> This is a test page &mdash; no account was actually
+                created. Your order page would be live at{' '}
+                <strong>{wantsCustomDomain ? form.customDomain : `${form.subdomain}.bluesigndrop.com`}</strong>{' '}
+                with {images.length} image{images.length === 1 ? '' : 's'} uploaded.
               </p>
             )}
           </form>
