@@ -244,7 +244,6 @@ export default function LandingPage() {
               <ul className="lp-donate__list">
                 <li><Star className="lp-donate__list-icon" /> Preset and custom donation amounts, built right into the order page</li>
                 <li><Star className="lp-donate__list-icon" /> FEC-style occupation and employer capture, but only when a donation is added</li>
-                <li><Star className="lp-donate__list-icon" /> Zero setup &mdash; it&rsquo;s on by default for every campaign, no integration required</li>
               </ul>
               <Link to="/washington-for-president" className="btn btn-primary">See It On The Sample Page &rarr;</Link>
             </div>

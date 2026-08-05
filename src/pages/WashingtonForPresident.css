@@ -50,18 +50,86 @@
 
 /* ---------- Header ---------- */
 .sg-header {
+  position: relative;
   background: #010101;
   color: #fff;
   border-bottom: 4px solid var(--camp-red);
+  overflow: hidden;
+}
+
+.sg-header__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.sg-header__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--camp-blue-deep);
+  opacity: 0.75;
 }
 
 .sg-header__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.1rem;
   padding-block: 1.75rem;
   text-align: center;
+}
+
+.sg-header .sg-goback__btn {
+  position: absolute;
+  top: 1.75rem;
+  left: 0;
+}
+
+.sg-header__note {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  max-width: 240px;
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  color: #eab125;
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+.sg-header__note-line {
+  white-space: nowrap;
+}
+
+.sg-header__note-line--2 {
+  margin-top: 0.3rem;
+  margin-left: 1.4rem;
+}
+
+.sg-header__note-line--3 {
+  margin-top: 0.3rem;
+  margin-left: 2.6rem;
+}
+
+@media (max-width: 700px) {
+  .sg-header__note {
+    position: static;
+    align-self: flex-end;
+    transform: none;
+    margin-top: -0.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .sg-header .sg-goback__btn {
+    position: static;
+    align-self: flex-start;
+  }
 }
 
 .sg-header__logo {
@@ -84,10 +152,7 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--camp-blue);
-  background: #eef3f9;
-  border: 1px solid var(--camp-line);
-  border-radius: 8px;
-  padding: 0.65rem 1rem;
+  text-align: center;
   margin-bottom: 1.4rem;
 }
 
@@ -610,12 +675,6 @@
 }
 
 /* ---------- Go back ---------- */
-.sg-goback {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.5rem;
-}
-
 .sg-goback__btn {
   display: inline-flex;
   align-items: center;
@@ -624,9 +683,9 @@
   color: var(--camp-blue-deep);
   border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 0.65em 1.6em;
+  padding: 0.5em 1.2em;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   box-shadow: var(--shadow-hard);
 }
 

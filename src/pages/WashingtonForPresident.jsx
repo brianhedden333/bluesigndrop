@@ -4,6 +4,7 @@ import { US_STATES } from '../constants.js'
 import Star from '../components/Star.jsx'
 import signPhoto from '../assets/washington-sign.jpg'
 import logo from '../assets/washington-logo.png'
+import flagBanner from '../assets/flag-banner.jpg'
 import './WashingtonForPresident.css'
 
 const AVG_SHIPPING = 7.50
@@ -108,7 +109,15 @@ export default function WashingtonForPresident() {
   return (
     <div className="sg">
       <header className="sg-header">
+        <div className="sg-header__bg" style={{ backgroundImage: `url(${flagBanner})` }} />
+        <div className="sg-header__overlay" />
         <div className="container sg-header__inner">
+          <Link to="/#pricing-cta" className="btn sg-goback__btn">&larr; Go Back</Link>
+          <div className="sg-header__note">
+            <p className="sg-header__note-line sg-header__note-line--1">&bull; Your campaign logo.</p>
+            <p className="sg-header__note-line sg-header__note-line--2">&bull; Custom banner image.</p>
+            <p className="sg-header__note-line sg-header__note-line--3">&bull; Your campaign colors.</p>
+          </div>
           <img src={logo} alt="Washington for President 2024" className="sg-header__logo" />
           <p className="sg-header__tag">Request your free yard sign — we ship within 24 hours, arriving in about 5 business days.</p>
         </div>
@@ -335,10 +344,6 @@ export default function WashingtonForPresident() {
             </div>
           </aside>
         </form>
-
-        <div className="sg-goback">
-          <Link to="/#pricing-cta" className="btn sg-goback__btn">&larr; Go Back</Link>
-        </div>
       </main>
 
       <footer className="sg-topbar">
