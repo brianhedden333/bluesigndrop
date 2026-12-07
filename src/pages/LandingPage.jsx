@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Star from '../components/Star.jsx'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
+import ClosedNotice from '../components/ClosedNotice.jsx'
 import yardSignPhoto from '../assets/democratic-campaign-yard-sign-18x24.png'
 import samplePageScreenshot from '../assets/sample-page-screenshot.jpg'
 import './LandingPage.css'
@@ -127,6 +128,7 @@ export default function LandingPage() {
 
   return (
     <div className="lp">
+      <ClosedNotice />
       <SiteHeader />
 
       <main id="top">
